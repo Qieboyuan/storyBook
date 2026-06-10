@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ story.title }} - 场景页</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='book.css') }}">
+  <script defer src="{{ url_for('static', filename='flipbook.js') }}"></script>
+</head>
+<body class="story-body">
+  <div class="open-book-stage">
+    <div class="open-book scene-book">
+      <aside class="left-page intro-page">
+        <div class="page-number">02</div>
+        <div class="page-kicker">场景导览</div>
+        <h1>{{ story.title }}</h1>
+        <p class="brief-text">这一页展示每一幕生成的图片和对应的文字介绍。</p>
+        <div class="page-actions stacked-actions">
+          <a class="back-link" href="{{ url_for('story_page', story_id=story.story_id) }}">上一页，回到全文</a>
+          <a class="next-link" href="{{ url_for('video_page', story_id=story.story_id) }}">下一页，观看完整视频</a>
+        </div>
+      </aside>
+      <main class="right-page story-page scene-gallery-page">
+        <div class="page-number right">03</div>
+        <div class="page-kicker">每一幕与故事音频</div>
+        {% if story.audio_path %}
+        <button type="button" class="audio-toggle" data-audio-target="story-audio" aria-label="播放故事音频">♪</button>
+        <audio id="story-audio" preload="none" src="{{ url_for('media', asset_path=story.audio_path) }}"></audio>
+        {% endif %}
+
+        <div class="scene-gallery">
+          {% for scene in story.scenes %}
+          <article class="scene-card">
+            {% if scene.image_path %}
+            <img src="{{ url_for('media', asset_path=scene.image_path) }}" alt="场景 {{ scene.scene_index }}">
+            {% else %}
+            <div class="scene-placeholder">场景 {{ scene.scene_index }} 图片暂不可用</div>
+            {% endif %}
+            <div class="scene-copy">
+              <div class="scene-index">第 {{ scene.scene_index }} 幕</div>
+              <h2>{{ scene.scene_summary }}</h2>
+              <p>{{ scene.narration_text }}</p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ story.title }} - 视频页</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='book.css') }}">
+</head>
+<body class="story-body">
+  <div class="open-book-stage">
+    <div class="open-book scene-book video-book">
+      <aside class="left-page intro-page">
+        <div class="page-number">03</div>
+        <div class="page-kicker">完整成片</div>
+        <h1>{{ story.title }}</h1>
+        <p class="brief-text">这一页展示已经剪辑完成的完整故事视频。</p>
+        <div class="page-actions stacked-actions">
+          <a class="back-link" href="{{ url_for('scenes_page', story_id=story.story_id) }}">上一页，回到场景页</a>
+        </div>
+      </aside>
+      <main class="right-page story-page video-page">
+        <div class="page-number right">04</div>
+        <div class="page-kicker">完整视频</div>
+        {% if story.video_path %}
+        <div class="video-frame">
+          <video controls preload="metadata" class="story-video" src="{{ url_for('media', asset_path=story.video_path) }}"></video>
+        </div>
+        {% else %}
+        <div class="scene-placeholder">视频暂未生成</div>
+        {% endif %}
+      </main>
+    </div>
+  </div>
+</body>
+</html>

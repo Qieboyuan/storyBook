@@ -1,0 +1,36 @@
+openai:
+  base_url: "XXXXX"
+  api_key: "XXXXX"
+  model: "gpt-4o"
+  max_tokens: 2048
+  temperature: 0.7
+
+tts:
+  model: "tts-1"        # tts-1 或 tts-1-hd（更高质量）
+  voice: "nova"         # alloy / echo / fable / onyx / nova / shimmer
+  speed: 1.0            # 0.25 ~ 4.0
+  output_format: "mp3"  # mp3 / opus / aac / flac
+
+image:
+  model: "gpt-image-1"  # gpt-image-1 / dall-e-3 / dall-e-2
+  size: "1024x1024"     # gpt-image-1: 1024x1024 / 1536x1024 / 1024x1536 / auto
+  quality: "medium"     # gpt-image-1: low / medium / high | dall-e-3: standard / hd
+  max_scenes: 1         # 最多生成几张配图（场景数量上限）
+  art_style: "children's book illustration, warm colors, soft lighting"
+  max_retries: 5        # 429 限流时最大重试次数
+  retry_delay: 10       # 首次重试等待秒数，之后指数增长（10s→20s→40s…）
+  request_interval: 3   # 每张图之间的间隔秒数，避免连续请求触发限流
+
+output:
+  dir: "output"         # 故事文本、音频、图片、视频的保存目录
+
+video:
+  resolution: [1280, 720]   # 输出分辨率
+  fps: 24
+  codec: "libx264"
+  font_path: "C:/Windows/Fonts/msyh.ttc"  # 中文字体，微软雅黑
+  font_size: 36
+  text_color: [255, 255, 255]              # 字幕颜色 RGB
+  subtitle_bg: [0, 0, 0, 160]             # 字幕背景 RGBA（最后一位为透明度）
+  subtitle_chars_per_line: 22             # 每行最多字符数
+  subtitle_max_lines: 2                   # 字幕最多显示行数，超出则拆成下一个字幕块

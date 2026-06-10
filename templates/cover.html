@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>故事之书</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='book.css') }}">
+</head>
+<body class="cover-body">
+  <div class="page-shell">
+    <section class="book-cover closed-book">
+      <div class="book-spine"></div>
+      <div class="cover-content">
+        <div class="cover-badge">故事之书</div>
+        <h1>输入一个故事素材</h1>
+        <p class="cover-tip">封面会写下你的故事种子，翻开书页后展示 GPT 生成的完整故事。</p>
+
+        <form method="post" action="{{ url_for('generate') }}" class="story-form">
+          <textarea name="brief" placeholder="例如：一只住在月亮上的小狐狸，决定去地球寻找春天。">{{ latest.brief if latest else '' }}</textarea>
+          <button type="submit" class="primary-btn">生成故事</button>
+        </form>
+
+        {% if latest %}
+        <div class="cover-preview">
+          <div class="preview-label">最近一次封面文案</div>
+          <div class="preview-text">{{ latest.brief }}</div>
+          <a class="next-link" href="{{ url_for('story_page', story_id=latest.story_id) }}">下一页，翻开这本书</a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+
+    {% if stories %}
+    <section class="recent-panel">
+      <h2>最近生成</h2>
+      <div class="recent-list">
+        {% for item in stories %}
+        <a class="recent-card" href="{{ url_for('story_page', story_id=item.story_id) }}">
+          <div class="recent-title">{{ item.title }}</div>
+          <div class="recent-brief">{{ item.brief }}</div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+  </div>
+</body>
+</html>
